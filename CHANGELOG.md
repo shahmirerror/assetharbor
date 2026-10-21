@@ -1,4 +1,11 @@
-## [2.0.0](https://github.com/shahmirerror/assetharbor/compare/v1.4.0...v) (2026-07-31)
+## [2.0.1](https://github.com/shahmirerror/assetharbor/compare/v2.0.0...v) (2026-10-21)
+
+
+### Bug Fixes
+
+* **docker:** refuse to build an image with PHP below 8.4.27 ([34d1643](https://github.com/shahmirerror/assetharbor/commit/34d1643638b4cde73fb28e42192ef5ee4941c4bf))
+
+## [2.0.0](https://github.com/shahmirerror/assetharbor/compare/v1.4.0...v2.0.0) (2026-07-31)
 
 
 ### Features
@@ -193,4 +200,3 @@
 ### Features
 
 * initial public release ([053225c](https://github.com/shahmirerror/assetharbor/commit/053225ce9019a3a177466eb4d5218ea14496e8ed))
-
