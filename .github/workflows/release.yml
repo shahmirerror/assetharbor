@@ -1,5 +1,6 @@
 name: Release
 
+
 on:
   workflow_dispatch:
     inputs:
@@ -30,7 +31,7 @@ permissions:
 jobs:
   release:
     name: Release ${{ inputs.bump }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -236,9 +237,9 @@ jobs:
       - name: Commit version bump + CHANGELOG to main
         if: ${{ inputs.dry_run == false }}
         env:
-          GIT_AUTHOR_NAME: noix-dev-bot
+          GIT_AUTHOR_NAME: shahmirerror-dev-bot
           GIT_AUTHOR_EMAIL: 66474122+shahmirerror@users.noreply.github.com
-          GIT_COMMITTER_NAME: noix-dev-bot
+          GIT_COMMITTER_NAME: shahmirerror-dev-bot
           GIT_COMMITTER_EMAIL: 66474122+shahmirerror@users.noreply.github.com
         run: |
           git add CHANGELOG.md package.json pnpm-lock.yaml
@@ -252,9 +253,9 @@ jobs:
       - name: Tag release
         if: ${{ inputs.dry_run == false }}
         env:
-          GIT_AUTHOR_NAME: noix-dev-bot
+          GIT_AUTHOR_NAME: shahmirerror-dev-bot
           GIT_AUTHOR_EMAIL: 66474122+shahmirerror@users.noreply.github.com
-          GIT_COMMITTER_NAME: noix-dev-bot
+          GIT_COMMITTER_NAME: shahmirerror-dev-bot
           GIT_COMMITTER_EMAIL: 66474122+shahmirerror@users.noreply.github.com
         run: |
           git tag -a "${{ steps.bump.outputs.tag }}" -m "${{ steps.bump.outputs.tag }}"
