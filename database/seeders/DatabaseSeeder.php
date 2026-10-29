@@ -12,9 +12,11 @@ class DatabaseSeeder extends Seeder
     {
         User::factory()->create([
             'id' => '0196a784-0621-73e0-9d6c-9a17800854d1',
-            'email' => 'shahmir@inspedium.com',
+            'email' => 'hello@noix.dev',
             'password' => 'Start23!',
             'login_enabled' => true,
         ]);
+
+        $this->call(ManufacturerSeeder::class);
     }
 }
